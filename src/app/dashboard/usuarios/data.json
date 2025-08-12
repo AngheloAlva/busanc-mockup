@@ -1,0 +1,186 @@
+{
+  "usuarios": [
+    {
+      "id": "USR-001",
+      "nombre": "Carlos Rodríguez",
+      "email": "carlos.rodriguez@busanc.cl",
+      "rol": "Administrador",
+      "area": "Gerencia",
+      "estado": "Activo",
+      "fechaIngreso": "2020-03-15",
+      "telefono": "+56 9 8765 4321",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=carlos"
+    },
+    {
+      "id": "USR-002",
+      "nombre": "María González",
+      "email": "maria.gonzalez@busanc.cl",
+      "rol": "Jefe de Proyecto",
+      "area": "Ingeniería",
+      "estado": "Activo",
+      "fechaIngreso": "2021-06-10",
+      "telefono": "+56 9 9876 5432",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=maria"
+    },
+    {
+      "id": "USR-003",
+      "nombre": "Juan Pérez",
+      "email": "juan.perez@busanc.cl",
+      "rol": "Ingeniero Senior",
+      "area": "Ingeniería",
+      "estado": "Activo",
+      "fechaIngreso": "2019-11-20",
+      "telefono": "+56 9 8765 1234",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=juan"
+    },
+    {
+      "id": "USR-004",
+      "nombre": "Ana Silva",
+      "email": "ana.silva@busanc.cl",
+      "rol": "Coordinadora",
+      "area": "Operaciones",
+      "estado": "Activo",
+      "fechaIngreso": "2022-01-15",
+      "telefono": "+56 9 9123 4567",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=ana"
+    },
+    {
+      "id": "USR-005",
+      "nombre": "Pedro Martínez",
+      "email": "pedro.martinez@busanc.cl",
+      "rol": "Vendedor Senior",
+      "area": "Comercial",
+      "estado": "Activo",
+      "fechaIngreso": "2020-08-12",
+      "telefono": "+56 9 8234 5678",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=pedro"
+    },
+    {
+      "id": "USR-006",
+      "nombre": "Lucía Fernández",
+      "email": "lucia.fernandez@busanc.cl",
+      "rol": "Analista",
+      "area": "Finanzas",
+      "estado": "Activo",
+      "fechaIngreso": "2021-09-05",
+      "telefono": "+56 9 9345 6789",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=lucia"
+    },
+    {
+      "id": "USR-007",
+      "nombre": "Roberto López",
+      "email": "roberto.lopez@busanc.cl",
+      "rol": "Ingeniero Junior",
+      "area": "Ingeniería",
+      "estado": "Inactivo",
+      "fechaIngreso": "2022-03-20",
+      "telefono": "+56 9 8456 7890",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=roberto"
+    },
+    {
+      "id": "USR-008",
+      "nombre": "Carmen Díaz",
+      "email": "carmen.diaz@busanc.cl",
+      "rol": "Asistente Administrativo",
+      "area": "Administración",
+      "estado": "Activo",
+      "fechaIngreso": "2023-01-10",
+      "telefono": "+56 9 9567 8901",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=carmen"
+    },
+    {
+      "id": "USR-009",
+      "nombre": "Diego Morales",
+      "email": "diego.morales@busanc.cl",
+      "rol": "Supervisor",
+      "area": "Operaciones",
+      "estado": "Activo",
+      "fechaIngreso": "2020-05-18",
+      "telefono": "+56 9 8678 9012",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=diego"
+    },
+    {
+      "id": "USR-010",
+      "nombre": "Isabel Torres",
+      "email": "isabel.torres@busanc.cl",
+      "rol": "Contador",
+      "area": "Finanzas",
+      "estado": "Activo",
+      "fechaIngreso": "2021-12-01",
+      "telefono": "+56 9 9789 0123",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=isabel"
+    },
+    {
+      "id": "USR-011",
+      "nombre": "Andrés Castro",
+      "email": "andres.castro@busanc.cl",
+      "rol": "Vendedor",
+      "area": "Comercial",
+      "estado": "Activo",
+      "fechaIngreso": "2022-07-15",
+      "telefono": "+56 9 8890 1234",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=andres"
+    },
+    {
+      "id": "USR-012",
+      "nombre": "Patricia Rojas",
+      "email": "patricia.rojas@busanc.cl",
+      "rol": "Jefe de RRHH",
+      "area": "Recursos Humanos",
+      "estado": "Activo",
+      "fechaIngreso": "2019-04-22",
+      "telefono": "+56 9 9901 2345",
+      "imagen": "https://api.dicebear.com/7.x/avataaars/svg?seed=patricia"
+    }
+  ],
+  "roles": [
+    "Administrador",
+    "Jefe de Proyecto",
+    "Ingeniero Senior",
+    "Ingeniero Junior",
+    "Coordinador",
+    "Supervisor",
+    "Vendedor Senior",
+    "Vendedor",
+    "Analista",
+    "Contador",
+    "Asistente Administrativo",
+    "Jefe de RRHH",
+    "Técnico",
+    "Consultor"
+  ],
+  "areas": [
+    "Gerencia",
+    "Ingeniería",
+    "Operaciones",
+    "Comercial",
+    "Finanzas",
+    "Administración",
+    "Recursos Humanos",
+    "Calidad",
+    "Logística",
+    "IT"
+  ],
+  "estadisticas": {
+    "totalUsuarios": 12,
+    "usuariosActivos": 11,
+    "usuariosInactivos": 1,
+    "usuariosPorArea": {
+      "Ingeniería": 3,
+      "Operaciones": 2,
+      "Comercial": 2,
+      "Finanzas": 2,
+      "Gerencia": 1,
+      "Administración": 1,
+      "Recursos Humanos": 1
+    },
+    "usuariosPorRol": {
+      "Ingeniero": 3,
+      "Vendedor": 2,
+      "Jefe": 2,
+      "Coordinador/Supervisor": 2,
+      "Analista/Contador": 2,
+      "Administrativo": 1
+    }
+  }
+}
