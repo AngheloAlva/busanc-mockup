@@ -1,8 +1,19 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { MaestraProduccionForm } from "@/components/maestra-produccion-form"
 import { ChartAreaInteractive } from "@/components/chart-area-interactive"
+import { ActivityTable } from "@/components/activity-table"
 import { SectionCards } from "@/components/section-cards"
-import { DataTable } from "@/components/data-table"
+import { Button } from "@/components/ui/button"
 
-import data from "./data.json"
+import {
+	Dialog,
+	DialogTitle,
+	DialogHeader,
+	DialogContent,
+	DialogTrigger,
+	DialogDescription,
+} from "@/components/ui/dialog"
+import { IconFileText } from "@tabler/icons-react"
 
 export default function Page() {
 	return (
@@ -13,7 +24,41 @@ export default function Page() {
 				<ChartAreaInteractive />
 			</div>
 
-			<DataTable data={data} />
+			<div className="px-4 lg:px-6">
+				<Card>
+					<CardHeader>
+						<div className="flex items-center justify-between">
+							<div>
+								<CardTitle>Actividad Reciente</CardTitle>
+								<CardDescription>
+									Últimas actualizaciones de solicitudes, proyectos y usuarios
+								</CardDescription>
+							</div>
+
+							<Dialog>
+								<DialogTrigger asChild>
+									<Button variant="outline" size="sm">
+										<IconFileText className="h-4 w-4" />
+										Maestra de Producción
+									</Button>
+								</DialogTrigger>
+								<DialogContent className="max-h-[90vh] max-w-7xl overflow-y-auto sm:max-w-7xl">
+									<DialogHeader>
+										<DialogTitle>Formulario de Maestra de Producción</DialogTitle>
+										<DialogDescription>
+											Ejemplo de digitalización de formulario existente en Excel
+										</DialogDescription>
+									</DialogHeader>
+									<MaestraProduccionForm />
+								</DialogContent>
+							</Dialog>
+						</div>
+					</CardHeader>
+					<CardContent>
+						<ActivityTable />
+					</CardContent>
+				</Card>
+			</div>
 		</div>
 	)
 }

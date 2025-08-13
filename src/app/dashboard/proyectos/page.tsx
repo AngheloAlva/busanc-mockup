@@ -1,8 +1,9 @@
 "use client"
 
 import { ProyectosMetricsCards } from "@/components/proyectos-metrics-cards"
-import { ProyectosChart } from "@/components/proyectos-chart"
 import { ProyectosDataTable } from "@/components/proyectos-data-table"
+import { ProyectosChart } from "@/components/proyectos-chart"
+
 import data from "./data.json"
 
 export default function ProyectosPage() {

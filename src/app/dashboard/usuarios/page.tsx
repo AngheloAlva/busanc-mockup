@@ -1,17 +1,17 @@
 "use client"
 
-import * as React from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { UserPlus, Users, UserCheck, UserX, Shield } from "lucide-react"
-import { UsuariosDataTable } from "@/components/usuarios-data-table"
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { UsuarioFormDialog } from "@/components/usuario-form-dialog"
+import { UsuariosDataTable } from "@/components/usuarios-data-table"
+import { Button } from "@/components/ui/button"
+
 import data from "./data.json"
 
 export default function UsuariosPage() {
 	return (
-		<div className="space-y-8">
-			{/* Header */}
+		<div className="space-y-8 pb-10">
 			<div className="mt-4 flex items-center justify-between px-4 lg:px-6">
 				<div>
 					<h1 className="text-3xl font-bold tracking-tight">Usuarios</h1>
@@ -27,7 +27,6 @@ export default function UsuariosPage() {
 				/>
 			</div>
 
-			{/* Métricas */}
 			<div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
 				<Card>
 					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -78,7 +77,6 @@ export default function UsuariosPage() {
 				</Card>
 			</div>
 
-			{/* Información de Roles y Áreas */}
 			<div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2">
 				<Card>
 					<CardHeader>
@@ -118,14 +116,7 @@ export default function UsuariosPage() {
 				</Card>
 			</div>
 
-			{/* Tabla de Usuarios */}
-			<div className="px-4 lg:px-6">
-				<Card>
-					<CardContent>
-						<UsuariosDataTable data={data.usuarios} />
-					</CardContent>
-				</Card>
-			</div>
+			<UsuariosDataTable data={data.usuarios} />
 		</div>
 	)
 }

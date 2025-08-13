@@ -79,7 +79,7 @@ const columns: ColumnDef<Usuario>[] = [
 					</Avatar>
 					<div>
 						<div className="font-medium">{nombre}</div>
-						<div className="text-sm text-muted-foreground">{email}</div>
+						<div className="text-muted-foreground text-sm">{email}</div>
 					</div>
 				</div>
 			)
@@ -196,9 +196,7 @@ const columns: ColumnDef<Usuario>[] = [
 						<DropdownMenuSeparator />
 						<DropdownMenuItem>Ver detalles</DropdownMenuItem>
 						<DropdownMenuItem>Editar usuario</DropdownMenuItem>
-						<DropdownMenuItem className="text-red-600">
-							Desactivar usuario
-						</DropdownMenuItem>
+						<DropdownMenuItem className="text-red-600">Desactivar usuario</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenu>
 			)
@@ -240,10 +238,10 @@ export function UsuariosDataTable({ data }: UsuariosDataTableProps) {
 	})
 
 	return (
-		<div className="w-full space-y-4">
+		<div className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
 			<div className="flex items-center gap-2">
-				<div className="relative flex-1 max-w-sm">
-					<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+				<div className="relative max-w-sm flex-1">
+					<Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
 					<Input
 						placeholder="Buscar usuarios..."
 						value={globalFilter}
@@ -252,6 +250,7 @@ export function UsuariosDataTable({ data }: UsuariosDataTableProps) {
 					/>
 				</div>
 			</div>
+
 			<div className="rounded-md border">
 				<Table>
 					<TableHeader>
@@ -291,7 +290,7 @@ export function UsuariosDataTable({ data }: UsuariosDataTableProps) {
 				</Table>
 			</div>
 			<div className="flex items-center justify-end space-x-2">
-				<div className="flex-1 text-sm text-muted-foreground">
+				<div className="text-muted-foreground flex-1 text-sm">
 					{table.getFilteredSelectedRowModel().rows.length} de{" "}
 					{table.getFilteredRowModel().rows.length} fila(s) seleccionadas.
 				</div>

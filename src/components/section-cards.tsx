@@ -1,4 +1,4 @@
-import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react"
+import { IconBriefcase, IconFileText, IconTrendingUp, IconUsers } from "@tabler/icons-react"
 
 import { Badge } from "@/components/ui/badge"
 import {
@@ -9,88 +9,83 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card"
+import data from "@/app/dashboard/data.json"
 
 export function SectionCards() {
 	return (
 		<div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
 			<Card className="@container/card">
 				<CardHeader>
-					<CardDescription>Total Revenue</CardDescription>
+					<CardDescription>Solicitudes Comerciales</CardDescription>
 					<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-						$1,250.00
+						{data.metricas.solicitudesActivas}
 					</CardTitle>
 					<CardAction>
 						<Badge variant="outline">
-							<IconTrendingUp />
-							+12.5%
+							<IconFileText className="h-4 w-4" />
+							S.C.
 						</Badge>
 					</CardAction>
 				</CardHeader>
-				<CardFooter className="flex-col items-start gap-1.5 text-sm">
-					<div className="line-clamp-1 flex gap-2 font-medium">
-						Trending up this month <IconTrendingUp className="size-4" />
-					</div>
-					<div className="text-muted-foreground">Visitors for the last 6 months</div>
+				<CardFooter className="flex-col items-start text-sm">
+					<div className="line-clamp-1 flex gap-2 font-medium">Solicitudes activas</div>
+					<div className="text-muted-foreground">En proceso de evaluación</div>
+				</CardFooter>
+			</Card>
+
+			<Card className="@container/card">
+				<CardHeader>
+					<CardDescription>Proyectos en Curso</CardDescription>
+					<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+						{data.metricas.proyectosEnCurso}
+					</CardTitle>
+					<CardAction>
+						<Badge variant="outline">
+							<IconBriefcase className="h-4 w-4" />
+							Proyectos
+						</Badge>
+					</CardAction>
+				</CardHeader>
+				<CardFooter className="flex-col items-start text-sm">
+					<div className="line-clamp-1 flex gap-2 font-medium">Proyectos activos</div>
+					<div className="text-muted-foreground">En desarrollo y ejecución</div>
+				</CardFooter>
+			</Card>
+
+			<Card className="@container/card">
+				<CardHeader>
+					<CardDescription>Usuarios Activos</CardDescription>
+					<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+						{data.metricas.usuariosActivos}
+					</CardTitle>
+					<CardAction>
+						<Badge variant="outline">
+							<IconUsers className="h-4 w-4" />
+							Personal
+						</Badge>
+					</CardAction>
+				</CardHeader>
+				<CardFooter className="flex-col items-start text-sm">
+					<div className="line-clamp-1 flex gap-2 font-medium">Personal activo</div>
+					<div className="text-muted-foreground">Ingenieros y técnicos</div>
 				</CardFooter>
 			</Card>
 			<Card className="@container/card">
 				<CardHeader>
-					<CardDescription>New Customers</CardDescription>
+					<CardDescription>Tasa de Finalización</CardDescription>
 					<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-						1,234
+						{data.metricas.tasaFinalizacion}%
 					</CardTitle>
 					<CardAction>
-						<Badge variant="outline">
-							<IconTrendingDown />
-							-20%
+						<Badge variant="outline" className="text-green-600">
+							<IconTrendingUp className="h-4 w-4" />
+							+5%
 						</Badge>
 					</CardAction>
 				</CardHeader>
-				<CardFooter className="flex-col items-start gap-1.5 text-sm">
-					<div className="line-clamp-1 flex gap-2 font-medium">
-						Down 20% this period <IconTrendingDown className="size-4" />
-					</div>
-					<div className="text-muted-foreground">Acquisition needs attention</div>
-				</CardFooter>
-			</Card>
-			<Card className="@container/card">
-				<CardHeader>
-					<CardDescription>Active Accounts</CardDescription>
-					<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-						45,678
-					</CardTitle>
-					<CardAction>
-						<Badge variant="outline">
-							<IconTrendingUp />
-							+12.5%
-						</Badge>
-					</CardAction>
-				</CardHeader>
-				<CardFooter className="flex-col items-start gap-1.5 text-sm">
-					<div className="line-clamp-1 flex gap-2 font-medium">
-						Strong user retention <IconTrendingUp className="size-4" />
-					</div>
-					<div className="text-muted-foreground">Engagement exceed targets</div>
-				</CardFooter>
-			</Card>
-			<Card className="@container/card">
-				<CardHeader>
-					<CardDescription>Growth Rate</CardDescription>
-					<CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-						4.5%
-					</CardTitle>
-					<CardAction>
-						<Badge variant="outline">
-							<IconTrendingUp />
-							+4.5%
-						</Badge>
-					</CardAction>
-				</CardHeader>
-				<CardFooter className="flex-col items-start gap-1.5 text-sm">
-					<div className="line-clamp-1 flex gap-2 font-medium">
-						Steady performance increase <IconTrendingUp className="size-4" />
-					</div>
-					<div className="text-muted-foreground">Meets growth projections</div>
+				<CardFooter className="flex-col items-start text-sm">
+					<div className="line-clamp-1 flex gap-2 font-medium">Proyectos completados</div>
+					<div className="text-muted-foreground">Último trimestre</div>
 				</CardFooter>
 			</Card>
 		</div>
