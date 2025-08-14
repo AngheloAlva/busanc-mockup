@@ -8,16 +8,16 @@ import {
 	IconBox,
 	IconHelp,
 	IconUsers,
-	IconFolder,
+	IconTruck,
 	IconReport,
 	IconSearch,
 	IconBuilding,
-	IconChartBar,
 	IconDatabase,
 	IconSettings,
 	IconFileWord,
 	IconDashboard,
 	IconListDetails,
+	IconLayoutKanban,
 } from "@tabler/icons-react"
 
 import { NavSecondary } from "@/components/nav-secondary"
@@ -53,13 +53,13 @@ const data = {
 		{
 			title: "Proyectos",
 			url: "/dashboard/proyectos",
-			icon: IconChartBar,
+			icon: IconLayoutKanban,
 		},
 		{
 			title: "Despacho",
 			disabled: true,
 			url: "#",
-			icon: IconFolder,
+			icon: IconTruck,
 		},
 		{
 			title: "Usuarios",

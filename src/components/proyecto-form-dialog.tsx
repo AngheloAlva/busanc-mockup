@@ -1,31 +1,34 @@
 "use client"
 
+import { CalendarIcon } from "lucide-react"
+import { es } from "date-fns/locale"
+import { format } from "date-fns"
 import * as React from "react"
-import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogFooter,
-	DialogHeader,
-	DialogTitle,
-} from "@/components/ui/dialog"
+
+import { cn } from "@/lib/utils"
+
+import { Textarea } from "@/components/ui/textarea"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { FileUpload } from "@/components/ui/file-upload"
+import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import {
+	Dialog,
+	DialogTitle,
+	DialogFooter,
+	DialogHeader,
+	DialogContent,
+	DialogDescription,
+} from "@/components/ui/dialog"
 import {
 	Select,
-	SelectContent,
 	SelectItem,
-	SelectTrigger,
 	SelectValue,
+	SelectTrigger,
+	SelectContent,
 } from "@/components/ui/select"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { CalendarIcon } from "lucide-react"
-import { format } from "date-fns"
-import { es } from "date-fns/locale"
-import { cn } from "@/lib/utils"
 
 interface ProyectoFormDialogProps {
 	open: boolean
@@ -37,36 +40,48 @@ export function ProyectoFormDialog({ open, onOpenChange }: ProyectoFormDialogPro
 	const [fechaFin, setFechaFin] = React.useState<Date>()
 	const [fechaOC, setFechaOC] = React.useState<Date>()
 	const [fechaDespacho, setFechaDespacho] = React.useState<Date>()
+	const [uploadedFiles, setUploadedFiles] = React.useState<File[]>([])
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault()
-		// Aquí iría la lógica para guardar el proyecto
+
 		const proyectoData = {
 			fechaInicio: fechaInicio ? format(fechaInicio, "yyyy-MM-dd") : null,
 			fechaFin: fechaFin ? format(fechaFin, "yyyy-MM-dd") : null,
 			fechaOC: fechaOC ? format(fechaOC, "yyyy-MM-dd") : null,
 			fechaDespacho: fechaDespacho ? format(fechaDespacho, "yyyy-MM-dd") : null,
+			archivos: uploadedFiles.map((file) => ({
+				nombre: file.name,
+				tamaño: file.size,
+				tipo: file.type,
+			})),
 		}
 		console.log("Nuevo proyecto:", proyectoData)
-		
-		// Resetear fechas
+		console.log("Archivos subidos:", uploadedFiles)
+
+		// Resetear formulario
 		setFechaInicio(undefined)
 		setFechaFin(undefined)
 		setFechaOC(undefined)
 		setFechaDespacho(undefined)
+		setUploadedFiles([])
 		onOpenChange(false)
+	}
+
+	const handleFilesChange = (files: File[]) => {
+		setUploadedFiles(files)
 	}
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto sm:max-w-xl">
+			<DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto sm:max-w-3xl">
 				<DialogHeader>
 					<DialogTitle>Nuevo Proyecto</DialogTitle>
 					<DialogDescription>Complete los campos para crear el proyecto</DialogDescription>
 				</DialogHeader>
 
 				<form onSubmit={handleSubmit} className="mt-2 space-y-4">
-					<div className="grid grid-cols-2 gap-4">
+					<div className="grid grid-cols-2 gap-4 md:grid-cols-3">
 						<div className="space-y-2">
 							<Label htmlFor="nombre">Nombre del Proyecto</Label>
 							<Input id="nombre" placeholder="Ingrese el nombre" required />
@@ -197,9 +212,7 @@ export function ProyectoFormDialog({ open, onOpenChange }: ProyectoFormDialogPro
 								</PopoverContent>
 							</Popover>
 						</div>
-					</div>
 
-					<div className="grid grid-cols-2 gap-4">
 						<div className="space-y-2">
 							<Label htmlFor="numeroOC">N° OC Interna</Label>
 							<Input id="numeroOC" placeholder="Número de OC interna" />
@@ -285,6 +298,17 @@ export function ProyectoFormDialog({ open, onOpenChange }: ProyectoFormDialogPro
 							className="h-28"
 							placeholder="Descripción del proyecto"
 							rows={3}
+						/>
+					</div>
+
+					<div className="space-y-2">
+						<Label>Documentos del Proyecto</Label>
+						<FileUpload
+							onFilesChange={handleFilesChange}
+							acceptedTypes={["pdf", "doc", "docx", "xls", "xlsx", "image", "zip", "rar"]}
+							maxFiles={10}
+							maxSize={25}
+							className="border-0 p-0"
 						/>
 					</div>
 

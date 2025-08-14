@@ -362,7 +362,7 @@ export function ProyectosDataTable({ proyectos }: ProyectosDataTableProps) {
 					</DropdownMenu>
 
 					<Button onClick={() => setOpenFormDialog(true)}>
-						<Plus className="mr-2 h-4 w-4" />
+						<Plus className="h-4 w-4" />
 						Nuevo Proyecto
 					</Button>
 				</div>

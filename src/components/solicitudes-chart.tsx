@@ -27,7 +27,7 @@ const chartConfig = {
 	},
 	aprobadas: {
 		label: "Aprobadas",
-		color: "var(--primary-foreground)",
+		color: "var(--color-blue-700)",
 	},
 } satisfies ChartConfig
 
@@ -47,7 +47,7 @@ export function SolicitudesChart({ chartData }: SolicitudesChartProps) {
 						<XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
 						<ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
 						<Bar dataKey="solicitudes" fill="var(--color-primary)" radius={4} />
-						<Bar dataKey="aprobadas" fill="var(--color-primary-foreground)" radius={4} />
+						<Bar dataKey="aprobadas" fill="var(--color-blue-700)" radius={4} />
 					</BarChart>
 				</ChartContainer>
 			</CardContent>

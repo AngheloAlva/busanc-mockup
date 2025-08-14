@@ -4,7 +4,6 @@ import * as React from "react"
 import {
 	Dialog,
 	DialogContent,
-	DialogDescription,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
@@ -15,6 +14,7 @@ import { Progress } from "@/components/ui/progress"
 import { Separator } from "@/components/ui/separator"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Eye, Calendar, User, FileText, Building2, AlertTriangle } from "lucide-react"
+import ProyectoGantt from "./proyecto-gantt"
 
 interface Proyecto {
 	id: number
@@ -61,12 +61,12 @@ export function ProyectoDetalleDialog({ proyecto }: ProyectoDetalleDialogProps) 
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="h-full max-h-[90vh] w-full max-w-[90vw] p-4 sm:max-w-[90vw]">
+			<DialogContent className="h-full max-h-[95vh] w-full max-w-[95vw] p-4 sm:max-w-[95vw]">
 				<ScrollArea className="h-full">
 					<div>
 						<DialogHeader>
 							<DialogTitle className="text-2xl font-bold">{proyecto.nombre}</DialogTitle>
-							<DialogDescription>Detalles completos del proyecto</DialogDescription>
+							<p className="text-muted-foreground text-sm">{proyecto.descripcion}</p>
 						</DialogHeader>
 
 						<div className="mt-6 space-y-6">
@@ -90,7 +90,6 @@ export function ProyectoDetalleDialog({ proyecto }: ProyectoDetalleDialogProps) 
 
 							<Separator />
 
-							{/* Grid de información */}
 							<div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 								<div className="space-y-2">
 									<h3 className="text-muted-foreground text-sm font-semibold">
@@ -155,10 +154,9 @@ export function ProyectoDetalleDialog({ proyecto }: ProyectoDetalleDialogProps) 
 
 							<Separator />
 
-							{/* Descripción */}
 							<div className="space-y-2">
-								<h3 className="text-muted-foreground text-sm font-semibold">DESCRIPCIÓN</h3>
-								<p className="text-muted-foreground text-sm">{proyecto.descripcion}</p>
+								<h3 className="text-muted-foreground text-sm font-semibold">ACTIVIDADES</h3>
+								<ProyectoGantt />
 							</div>
 						</div>
 					</div>

@@ -27,7 +27,7 @@ const chartConfig = {
 	},
 	completados: {
 		label: "Completados",
-		color: "var(--color-primary-foreground)",
+		color: "var(--color-blue-700)",
 	},
 } satisfies ChartConfig
 
@@ -47,7 +47,7 @@ export function ProyectosChart({ chartData }: ProyectosChartProps) {
 						<XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
 						<ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
 						<Bar dataKey="proyectos" fill="var(--color-primary)" radius={4} />
-						<Bar dataKey="completados" fill="var(--color-primary-foreground)" radius={4} />
+						<Bar dataKey="completados" fill="var(--color-blue-700)" radius={4} />
 					</BarChart>
 				</ChartContainer>
 			</CardContent>
